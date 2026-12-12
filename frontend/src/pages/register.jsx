@@ -1,12 +1,10 @@
 import { useState } from "react";
-import axios from "axios";
 import { Link } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import api from "../apiClient";
 import "./AuthPages.css";
-
-const API_URL = "http://localhost:3000/api/auth";
 
 const registerSchema = z.object({
   name: z.string().trim().min(1, "Enter your name."),
@@ -28,8 +26,8 @@ const RegisterPage = () => {
     setServerError("");
     setSuccessMessage("");
 
-    return axios
-      .post(`${API_URL}/register`, formData)
+    return api
+      .post("/api/auth/register", formData)
       .then(({ data }) => {
         setSuccessMessage(data.message ?? "Account created. You can now log in.");
       })

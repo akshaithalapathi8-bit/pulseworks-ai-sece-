@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { Link, useOutletContext } from "react-router";
+import api from "../apiClient";
 import UserForm from "./UserForm";
 
-const API_URL = "http://localhost:3000/api/user";
+const API_URL = "/api/user";
 
 const User = () => {
   const { searchQuery = "" } = useOutletContext();
@@ -14,7 +14,7 @@ const User = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    axios
+    api
       .get(API_URL)
       .then(({ data }) => setUsers(data))
       .catch((requestError) => {
@@ -35,7 +35,7 @@ const User = () => {
     setError("");
 
     if (editingUser) {
-      return axios
+      return api
         .put(`${API_URL}/${editingUser.id}`, formData)
         .then(({ data }) => {
           const updatedUser = data.Updateduser;
@@ -55,7 +55,7 @@ const User = () => {
         });
     }
 
-    return axios
+    return api
       .post(API_URL, formData)
       .then(({ data }) => {
         setUsers(data);
@@ -73,7 +73,7 @@ const User = () => {
 
     setError("");
 
-    return axios
+    return api
       .delete(`${API_URL}/${user.id}`)
       .then(({ data }) => {
         setUsers(data.users);

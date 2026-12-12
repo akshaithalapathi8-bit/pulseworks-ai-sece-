@@ -1,12 +1,10 @@
 import { useState } from "react";
-import axios from "axios";
 import { Link, useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import api from "../apiClient";
 import "./AuthPages.css";
-
-const API_URL = "http://localhost:3000/api/auth";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
@@ -27,8 +25,8 @@ const LoginPage = () => {
   const handleValidSubmit = (formData) => {
     setServerError("");
 
-    return axios
-      .post(`${API_URL}/login`, formData)
+    return api
+      .post("/api/auth/login", formData)
       .then(({ data }) => {
         if (!data.token || !data.user) {
           setServerError("The server returned incomplete login information.");
